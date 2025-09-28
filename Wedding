@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fahriyorjon & Ismiguljonxonda To‘y</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f8f6f0;
+      --card-bg: rgba(255,255,255,0.62);
+      --gold: #c9a75a;
+      --muted:#6b6256;
+      --glass-border: rgba(255,255,255,0.6);
+      --shadow: 0 8px 30px rgba(37,37,37,0.12);
+      --radius: 18px;
+      --accent: #b88f3b;
+      --focus: 3px solid rgba(184,143,59,0.18);
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Roboto", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg) 0%, #fffdf8 100%);
+      color: #3b322b;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    /* Decorative background subtle pattern */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        radial-gradient(rgba(201,167,90,0.03) 1px, transparent 1px);
+      background-size: 120px 120px;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .invite-wrap{
+      width:100%;
+      max-width:920px;
+      margin:24px;
+      z-index:1;
+    }
+
+    .card{
+      border-radius:var(--radius);
+      padding:36px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.65));
+      box-shadow: var(--shadow);
+      border:1px solid var(--glass-border);
+      backdrop-filter: blur(8px) saturate(120%);
+      -webkit-backdrop-filter: blur(8px) saturate(120%);
+      display:flex;
+      gap:28px;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+      transition:transform .4s ease, box-shadow .3s ease;
+    }
+
+    .card:focus-within, .card:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(37,37,37,0.18);
+    }
+
+    /* Left ornament / SVG */
+    .ornament{
+      width:120px;
+      height:120px;
+      flex:0 0 120px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .ornament svg{ display:block; width:100%; height:100%; }
+
+    .content{
+      flex:1 1 auto;
+      min-width:0;
+    }
+
+    .title{
+      font-family: "Great Vibes", "Playfair Display", serif;
+      font-size:44px;
+      line-height:1;
+      color: #3b322b;
+      margin:0 0 6px 0;
+      letter-spacing:0.6px;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .subtitle{
+      font-family: "Playfair Display", serif;
+      font-size:16px;
+      color:var(--muted);
+      margin:0 0 18px 0;
+    }
+
+    .meta{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom:18px;
+    }
+
+    .meta .pill{
+      background: rgba(255,255,255,0.4);
+      border-radius:12px;
+      padding:10px 14px;
+      border:1px solid rgba(0,0,0,0.04);
+      box-shadow: 0 2px 8px rgba(55,44,20,0.04);
+      font-size:14px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .venue{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:10px 16px;
+      border-radius:12px;
+      border:1px solid rgba(0,0,0,0.06);
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.75));
+      font-weight:500;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(55,44,20,0.06);
+      transition: transform .18s ease, box-shadow .18s ease;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .btn:active{ transform: translateY(1px); }
+    .btn:focus{ outline: none; box-shadow: var(--focus); }
+
+    .btn.gold{
+      background: linear-gradient(180deg, rgba(201,167,90,0.12), rgba(184,143,59,0.06));
+      border: 1px solid rgba(184,143,59,0.14);
+      color: #3b322b;
+    }
+
+    .map-btn{
+      text-decoration:none;
+      display:inline-flex;
+    }
+
+    .countdown{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .time-segment{
+      background: rgba(255,255,255,0.35);
+      padding:10px 12px;
+      border-radius:10px;
+      min-width:80px;
+      text-align:center;
+      border:1px solid rgba(0,0,0,0.03);
+      box-shadow: 0 4px 14px rgba(52,40,20,0.04);
+    }
+
+    .time-segment .num{
+      font-weight:700;
+      font-size:18px;
+      color:#2f2418;
+    }
+
+    .time-segment .label{
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:18px;
+      font-size:14px;
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .floral{
+      opacity:0.9;
+      width:70px;
+      height:70px;
+      display:block;
+    }
+
+    /* Responsive */
+    @media (max-width:720px){
+      .card{padding:20px; gap:14px; flex-direction:column; align-items:stretch;}
+      .ornament{width:88px; height:88px; flex:0 0 88px; align-self:center}
+      .title{font-size:34px; text-align:center; justify-content:center}
+      .subtitle{font-size:14px; text-align:center}
+      .meta{justify-content:center}
+      .actions{justify-content:center}
+      footer{justify-content:center}
+      .countdown{justify-content:center}
+    }
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      background: linear-gradient(180deg,#fff,#fffef7);
+      border:1px solid rgba(0,0,0,0.06);
+      padding:12px 16px;
+      border-radius:12px;
+      box-shadow: 0 8px 30px rgba(36,28,12,0.18);
+      z-index:9999;
+      transform: translateY(20px) scale(.98);
+      opacity:0;
+      transition: all .36s cubic-bezier(.2,.8,.2,1);
+      display:flex;
+      gap:10px;
+      align-items:center;
+      min-width:220px;
+    }
+    .toast.show{ transform: translateY(0) scale(1); opacity:1; }
+    .sr-only{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;}
+
+  </style>
+</head>
+<body>
+  <main class="invite-wrap" role="main" aria-labelledby="inviteTitle">
+    <section class="card" aria-labelledby="inviteTitle" aria-describedby="inviteDesc" tabindex="0">
+      <div class="ornament" aria-hidden="true">
+        <!-- Minimal wreath/olive branch SVG ornament -->
+        <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" role="img">
+          <g transform="translate(60,60)">
+            <path d="M -34 -20 C -14 -26  -6 -28  0 -28" stroke="#c9a75a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.95"/>
+            <path d="M 34 20 C 14 26  6 28  0 28" stroke="#c9a75a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.95"/>
+            <g transform="rotate(-18)">
+              <path d="M -26 -2 C -20 -6 -12 -8 -4 -6" stroke="#c9a75a" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              <path d="M 26 2 C 20 6 12 8 4 6" stroke="#c9a75a" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            </g>
+            <circle cx="0" cy="0" r="32" stroke="#f3ecdf" stroke-width="1.2" fill="rgba(201,167,90,0.02)"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="content">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;">
+          <div>
+            <h1 id="inviteTitle" class="title">Fahriyorjon &amp; Ismiguljonxonda To‘yi</h1>
+            <p id="inviteDesc" class="subtitle">Sizni hayotimizning eng baxtli kunida biz bilan birga bo‘lishga samimiy taklif qilamiz.</p>
+          </div>
+          <div aria-hidden="true" style="text-align:right;">
+            <svg class="floral" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 80 C28 64 50 58 70 70" stroke="#eadfbf" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M88 20 C72 36 50 42 30 30" stroke="#eadfbf" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="meta" role="list" aria-label="To'y ma'lumotlari">
+          <div class="pill" role="listitem" aria-label="Sana">
+            <strong>2025-yil 5-Noyabr</strong>
+          </div>
+          <div class="pill" role="listitem" aria-label="Vaqt">
+            <span>Soat 18:00</span>
+          </div>
+          <div class="pill venue" role="listitem" aria-label="Joy">
+            <span>Osiyo Grand, Boysn tumani</span>
+            <!-- Map button -->
+            <a class="btn map-btn" href="https://www.google.com/maps/search/?api=1&query=Osiyo+Grand+Boysn+tumani" target="_blank" rel="noopener noreferrer" aria-label="Google xaritada ko‘rish (yangi oynada)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="#8b6f3a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="12" cy="9" r="2.2" fill="#b88f3b" />
+              </svg>
+              <span style="font-size:13px">Xaritada</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="countdown" aria-live="polite" aria-atomic="true" id="countdown">
+          <div class="time-segment" role="group" aria-label="Kun">
+            <div class="num" id="days">--</div>
+            <div class="label">Kun</div>
+          </div>
+          <div class="time-segment" role="group" aria-label="Soat">
+            <div class="num" id="hours">--</div>
+            <div class="label">Soat</div>
+          </div>
+          <div class="time-segment" role="group" aria-label="Daqiqa">
+            <div class="num" id="minutes">--</div>
+            <div class="label">Daqiqa</div>
+          </div>
+          <div class="time-segment" role="group" aria-label="Soniya">
+            <div class="num" id="seconds">--</div>
+            <div class="label">Soniya</div>
+          </div>
+        </div>
+
+        <div class="actions" aria-label="RSVP tugmalari">
+          <button class="btn gold" id="rsvpYes" aria-label="Kelaman (RSVP) — Kelaman" title="Kelaman 😊">
+            <span>Kelaman 😊</span>
+          </button>
+
+          <button class="btn" id="rsvpNo" aria-label="Kela olmayman (RSVP) — Kela olmayman" title="Kela olmayman 😔">
+            <span>Kela olmayman 😔</span>
+          </button>
+        </div>
+
+        <footer>
+          <div aria-hidden="true" style="font-family: 'Playfair Display', serif; font-weight:600;">Sevgi bilan,</div>
+          <div style="font-weight:600;">Fahriyorjon &amp; Ismiguljonxonda</div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <div id="toastIcon" aria-hidden="true">🎉</div>
+    <div id="toastMsg" style="flex:1">Rahmat! Sizning javobingiz qabul qilindi.</div>
+    <button aria-label="Toastni yopish" id="toastClose" class="btn" style="padding:6px 8px;border-radius:8px;font-size:13px">OK</button>
+  </div>
+
+  <script>
+    // Target wedding datetime (local): 2025-11-05 18:00 (user's local time expected)
+    // Use ISO-like string without timezone so browser treats as local.
+    const weddingDate = new Date('2025-11-05T18:00:00');
+
+    // Elements
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    function pad(n){ return String(n).padStart(2,'0'); }
+
+    function updateCountdown(){
+      const now = new Date();
+      let diff = Math.max(0, weddingDate - now);
+      const d = Math.floor(diff / (1000*60*60*24));
+      diff -= d * (1000*60*60*24);
+      const h = Math.floor(diff / (1000*60*60));
+      diff -= h * (1000*60*60);
+      const m = Math.floor(diff / (1000*60));
+      diff -= m * (1000*60);
+      const s = Math.floor(diff / 1000);
+
+      daysEl.textContent = d;
+      hoursEl.textContent = pad(h);
+      minutesEl.textContent = pad(m);
+      secondsEl.textContent = pad(s);
+
+      // If countdown finished
+      if (weddingDate - now <= 0) {
+        // Stop interval handled by caller if desired
+        document.getElementById('countdown').setAttribute('aria-live','off');
+      }
+    }
+
+    updateCountdown();
+    const countdownInterval = setInterval(() => {
+      updateCountdown();
+      if (new Date() >= weddingDate) {
+        clearInterval(countdownInterval);
+      }
+    }, 1000);
+
+    // Simple toast system
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+    const toastIcon = document.getElementById('toastIcon');
+    const toastClose = document.getElementById('toastClose');
+    let toastTimer = null;
+
+    function showToast({icon = '🎉', message = '', duration = 4200}){
+      toastIcon.textContent = icon;
+      toastMsg.textContent = message;
+      toast.hidden = false;
+      setTimeout(()=> toast.classList.add('show'), 10);
+      if (toastTimer) clearTimeout(toastTimer);
+      if (duration > 0) toastTimer = setTimeout(hideToast, duration);
+    }
+
+    function hideToast(){
+      toast.classList.remove('show');
+      setTimeout(()=> { toast.hidden = true; }, 380);
+      if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    }
+
+    toastClose.addEventListener('click', hideToast);
+
+    // RSVP buttons behavior
+    const rsvpYes = document.getElementById('rsvpYes');
+    const rsvpNo = document.getElementById('rsvpNo');
+
+    function sendRSVP(response){
+      // Simulate sending / record RSVP locally
+      // Update accessible announcement and show toast
+      const now = new Date();
+      const timeLabel = now.toLocaleString();
+      if(response === 'yes'){
+        showToast({icon:'💌', message:`Rahmat! Siz "Kelaman" deb roʻyhatdan oʻtdingiz. (${timeLabel})`});
+        rsvpYes.disabled = true;
+        rsvpYes.setAttribute('aria-pressed','true');
+        rsvpYes.style.opacity = 0.92;
+      } else {
+        showToast({icon:'🤍', message:`Siz "Kela olmayman" deb bildirdingiz. Biz sizni qo'llab-quvvatlaymiz. (${timeLabel})`});
+        rsvpNo.disabled = true;
+        rsvpNo.setAttribute('aria-pressed','true');
+        rsvpNo.style.opacity = 0.92;
+      }
+
+      // For real implementation: do an AJAX POST to server here.
+      // fetch('/rsvp', { method:'POST', body: JSON.stringify({ answer: response }) })
+    }
+
+    rsvpYes.addEventListener('click', () => sendRSVP('yes'));
+    rsvpNo.addEventListener('click', () => sendRSVP('no'));
+
+    // Keyboard accessibility: Enter/Space for buttons already handled by button element.
+    // Focus styles already visible.
+
+    // Small entrance animation
+    document.addEventListener('DOMContentLoaded', () => {
+      const card = document.querySelector('.card');
+      card.style.transform = 'translateY(6px)';
+      card.style.opacity = '0';
+      setTimeout(()=> {
+        card.style.transition = 'transform .6s cubic-bezier(.2,.9,.2,1), opacity .6s';
+        card.style.transform = 'translateY(0)';
+        card.style.opacity = '1';
+      }, 60);
+    });
+
+    // Add aria-live friendly update message for users of screen readers
+    const liveAnnounce = document.createElement('div');
+    liveAnnounce.className = 'sr-only';
+    liveAnnounce.setAttribute('aria-live','polite');
+    liveAnnounce.id = 'countdown-announcer';
+    document.body.appendChild(liveAnnounce);
+
+    // Announce every minute (or when significant change)
+    let lastAnnouncedDays = null;
+    setInterval(() => {
+      const d = daysEl.textContent;
+      if (d !== lastAnnouncedDays){
+        lastAnnouncedDays = d;
+        liveAnnounce.textContent = `${d} kun, ${hoursEl.textContent} soat qoldi.`;
+      }
+    }, 60000);
+
+  </script>
+</body>
+</html>
